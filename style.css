@@ -1,0 +1,213 @@
+/* Variables de color */
+:root {
+    --verde-principal: #2D6A4F;
+    --verde-claro: #D8F3DC;
+    --fondo: #F8F9FA;
+    --texto: #1B4332;
+    --blanco: #FFFFFF;
+}
+
+/* Reset básico */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--fondo);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+/* Header */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: var(--blanco);
+    border-bottom: 3px solid var(--verde-claro);
+    flex-wrap: wrap;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;  
+}
+
+.logo-img {
+    height: 40px; 
+    width: auto;  
+    display: block;
+}
+nav ul { display: flex; list-style: none; flex-wrap: wrap; }
+nav ul li { margin-left: 25px; }
+nav a { text-decoration: none; color: var(--texto); font-weight: 500; transition: color 0.3s; }
+nav a:hover { color: var(--verde-principal); }
+
+.cta-nav {
+    background: var(--verde-principal);
+    padding: 8px 16px;
+    border-radius: 30px;
+    color: white !important;
+}
+.cta-nav:hover { background: #1f4d38; }
+
+/* Hero Section - Versión simplificada */
+.hero {
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* La máscara va EN LA MISMA LÍNEA que la imagen */
+    background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('fondo.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 0 10%;
+}
+
+.hero h1 { 
+    font-size: 3rem; 
+    margin-bottom: 20px; 
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero p { 
+    font-size: 1.2rem; 
+    margin-bottom: 30px;
+    color: #f0f0f0;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.btn-main, .btn-sub, .btn-card {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.btn-main {
+    background: var(--verde-principal);
+    color: white;
+}
+.btn-main:hover { background: #1f4d38; transform: scale(1.05); }
+
+.btn-sub {
+    background: transparent;
+    color: var(--verde-principal);
+    border: 2px solid var(--verde-principal);
+}
+.btn-sub:hover { background: var(--verde-principal); color: white; }
+
+/* Grid de Tarjetas */
+.grid-sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 80px 5%;
+}
+
+.card {
+    background: var(--blanco);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    transition: transform 0.3s;
+}
+.card:hover { transform: translateY(-5px); }
+
+.card .icon { font-size: 3rem; display: block; margin-bottom: 15px; }
+.card h3 { margin-bottom: 15px; color: var(--verde-principal); }
+.card p { margin-bottom: 25px; }
+
+.btn-card {
+    background: var(--verde-claro);
+    color: var(--verde-principal);
+    padding: 8px 20px;
+}
+.btn-card:hover { background: var(--verde-principal); color: white; }
+
+/* Páginas internas */
+.page-header {
+    background: var(--verde-principal);
+    color: white;
+    padding: 60px 5% 40px;
+    text-align: center;
+}
+.page-header h1 { font-size: 2.5rem; margin-bottom: 15px; }
+
+.content-section {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 0 5%;
+}
+
+.video-container {
+    background: var(--blanco);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 40px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+.video-container h3 {
+    color: var(--verde-principal);
+    margin-bottom: 15px;
+}
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 12px;
+}
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.info-box {
+    background: var(--verde-claro);
+    padding: 30px;
+    border-radius: 20px;
+    margin-top: 30px;
+}
+.info-box h3 { margin-bottom: 15px; }
+.info-box ul { margin-left: 25px; }
+
+.back-link {
+    display: inline-block;
+    margin: 20px 5% 40px;
+    color: var(--verde-principal);
+    text-decoration: none;
+    font-weight: bold;
+}
+.back-link:hover { text-decoration: underline; }
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: var(--verde-principal);
+    color: white;
+    margin-top: 60px;
+}
+
+@media (max-width: 768px) {
+    .main-header { flex-direction: column; gap: 15px; }
+    nav ul li { margin: 0 12px; }
+    .hero h1 { font-size: 2rem; }
+    .hero { height: auto; padding: 60px 5%; }
+}
